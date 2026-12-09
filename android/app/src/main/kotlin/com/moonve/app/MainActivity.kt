@@ -1,4 +1,4 @@
-package com.example.moonve
+package com.moonve.app
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 

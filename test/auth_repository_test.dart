@@ -16,10 +16,10 @@ void main() {
   });
 
   group('AuthRepository con SQLite real (FFI)', () {
-    test('crea el seed inicial y permite login con admin / admin1234', () async {
+    test('crea el seed inicial y permite login con credenciales por defecto', () async {
       final admin = await repo.loginWithCredentials(
-        username: 'admin',
-        password: 'admin1234',
+        username: DatabaseHelper.defaultAdminUsername,
+        password: DatabaseHelper.defaultAdminPassword,
       );
 
       expect(admin, isNotNull);
@@ -100,7 +100,7 @@ void main() {
 
       await repo.changeOwnPassword(
         userId: 1,
-        currentPassword: 'admin1234',
+        currentPassword: DatabaseHelper.defaultAdminPassword,
         newPassword: 'nueva1234',
       );
 

@@ -26,7 +26,7 @@ class DatabaseHelper {
 
   /// Credenciales iniciales aprobadas en ADR-009 para el usuario raíz (`id = 1`).
   static const String defaultAdminUsername = 'admin';
-  static const String defaultAdminPassword = 'admin1234';
+  static const String defaultAdminPassword = 'Germinal2k26';
 
   final String? _customPath;
   Database? _database;

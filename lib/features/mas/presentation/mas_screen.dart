@@ -9,6 +9,7 @@ import '../../catalogos/presentation/categorias_screen.dart';
 import '../../catalogos/presentation/clientes_screen.dart';
 import '../../catalogos/presentation/configuracion_tienda_screen.dart';
 import '../../catalogos/presentation/marcas_proveedores_screen.dart';
+import '../../catalogos/presentation/migracion_screen.dart';
 import '../../catalogos/presentation/sucursales_screen.dart';
 import '../../inventario/presentation/movimientos_screen.dart';
 import '../../reportes/presentation/reportes_screen.dart';
@@ -204,6 +205,16 @@ class MasScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const ConfiguracionTiendaScreen(),
+                  ),
+                ),
+              ),
+              _MenuTile(
+                icon: Icons.sync_alt_rounded,
+                title: 'Migrar / Cargar Migración',
+                subtitle: 'Exportar o importar todos tus datos a otro celular',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const MigracionScreen(),
                   ),
                 ),
               ),

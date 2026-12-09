@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../auth/presentation/auth_provider.dart';
 import '../data/catalogos_repository.dart';
 import '../domain/catalogos_models.dart';
+import 'migracion_screen.dart';
 
 /// Pantalla de Configuración Local de Tienda (`configuracion_app`).
 class ConfiguracionTiendaScreen extends StatefulWidget {
@@ -222,6 +223,28 @@ class _ConfiguracionTiendaScreenState extends State<ConfiguracionTiendaScreen> {
                               '${_config?.prefijoRecibo ?? 'REC-'}${(_config?.ultimoNumeroRecibo ?? 0).toString().padLeft(6, '0')}',
                         ),
                       ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Card(
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.sync_alt_rounded,
+                      color: colorScheme.primary,
+                    ),
+                    title: const Text(
+                      'Migrar / Cargar Migración',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: const Text(
+                      'Exportar o importar toda la base de datos a otro celular',
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const MigracionScreen(),
+                      ),
                     ),
                   ),
                 ),

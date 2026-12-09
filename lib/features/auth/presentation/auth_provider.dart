@@ -206,6 +206,16 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Limpia vínculo biométrico local y cierra sesión tras cargar una migración.
+  Future<void> clearBiometricAndLogout() async {
+    await _biometricService.clearBiometricUser();
+    _biometricUserId = null;
+    _biometricUsername = null;
+    _currentUser = null;
+    _errorMessage = null;
+    notifyListeners();
+  }
+
   void clearError() {
     if (_errorMessage != null) {
       _errorMessage = null;
