@@ -93,6 +93,12 @@ void main() {
 
       expect(find.text('Control de Cajas'), findsOneWidget);
       await tester.scrollUntilVisible(
+        find.text('Sucursales'),
+        300,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(find.text('Sucursales'), findsOneWidget);
+      await tester.scrollUntilVisible(
         find.text('Usuarios'),
         300,
         scrollable: find.byType(Scrollable).last,
@@ -114,6 +120,7 @@ void main() {
         300,
         scrollable: find.byType(Scrollable).last,
       );
+      expect(find.text('Sucursales'), findsNothing);
       expect(find.text('Usuarios'), findsNothing);
       expect(find.text('Mi Perfil y Huella Digital'), findsOneWidget);
     });

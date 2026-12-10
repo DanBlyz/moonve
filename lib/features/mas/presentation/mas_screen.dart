@@ -151,16 +151,17 @@ class MasScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              _MenuTile(
-                icon: Icons.store_rounded,
-                title: 'Sucursales',
-                subtitle: 'Nombre y dirección de tiendas',
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const SucursalesScreen(),
+              if (auth.isRootAdmin)
+                _MenuTile(
+                  icon: Icons.store_rounded,
+                  title: 'Sucursales',
+                  subtitle: 'Nombre y dirección de tiendas (solo administrador)',
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const SucursalesScreen(),
+                    ),
                   ),
                 ),
-              ),
               _MenuTile(
                 icon: Icons.category_rounded,
                 title: 'Categorías',

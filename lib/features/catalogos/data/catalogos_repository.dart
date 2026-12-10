@@ -63,6 +63,11 @@ class CatalogosRepository {
     String? telefono,
     String? nit,
   }) async {
+    if (actorUserId != 1) {
+      throw const CatalogosException(
+        'Solo el usuario administrador inicial (id = 1) puede registrar sucursales.',
+      );
+    }
     final cleanNombre = nombre.trim();
     final cleanDireccion = direccion.trim();
     if (cleanNombre.isEmpty || cleanDireccion.isEmpty) {
@@ -97,6 +102,11 @@ class CatalogosRepository {
     String? telefono,
     String? nit,
   }) async {
+    if (actorUserId != 1) {
+      throw const CatalogosException(
+        'Solo el usuario administrador inicial (id = 1) puede modificar sucursales.',
+      );
+    }
     final cleanNombre = nombre.trim();
     final cleanDireccion = direccion.trim();
     if (cleanNombre.isEmpty || cleanDireccion.isEmpty) {
@@ -135,6 +145,11 @@ class CatalogosRepository {
     required int actorUserId,
     required int id,
   }) async {
+    if (actorUserId != 1) {
+      throw const CatalogosException(
+        'Solo el usuario administrador inicial (id = 1) puede eliminar sucursales.',
+      );
+    }
     final config = await getConfiguracion();
     if (config.sucursalActivaId == id) {
       throw const CatalogosException(

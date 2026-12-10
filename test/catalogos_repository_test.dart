@@ -21,6 +21,16 @@ void main() {
       expect(inicial.length, 1);
       expect(inicial.first.id, 1);
 
+      // Solo id = 1 puede gestionar sucursales.
+      await expectLater(
+        repo.createSucursal(
+          actorUserId: 2,
+          nombre: 'No autorizada',
+          direccion: 'Sin permiso',
+        ),
+        throwsA(isA<CatalogosException>()),
+      );
+
       // No se puede eliminar la sucursal activa (id = 1).
       await expectLater(
         repo.softDeleteSucursal(actorUserId: 1, id: 1),
