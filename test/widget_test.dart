@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:moonve/app/app.dart';
 import 'package:moonve/app/theme/moonve_colors.dart';
+import 'package:moonve/app/theme/theme_provider.dart';
 import 'package:moonve/core/database/db_tables.dart';
 import 'package:moonve/core/models/audit_fields.dart';
 import 'package:moonve/core/services/password_service.dart';
@@ -137,6 +138,42 @@ void main() {
 
       expect(Theme.of(context).brightness, Brightness.dark);
       expect(context.semanticColors.success, MoonveSemanticColors.dark.success);
+    });
+
+    testWidgets('permite cambiar manualmente a tema Claro desde Más aunque el móvil esté en Oscuro', (
+      WidgetTester tester,
+    ) async {
+      tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+
+      final auth = AuthProvider(initialUser: _fakeUser(id: 1, username: 'admin'));
+      final theme = ThemeProvider(initialMode: ThemeMode.system);
+      await tester.pumpWidget(MoonveApp(authProvider: auth, themeProvider: theme));
+
+      expect(
+        Theme.of(tester.element(find.byType(NavigationBar))).brightness,
+        Brightness.dark,
+      );
+
+      await tester.tap(find.text('Más'));
+      await tester.pump(const Duration(milliseconds: 200));
+
+      await tester.scrollUntilVisible(
+        find.text('Claro'),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.ensureVisible(find.text('Claro'));
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.tap(find.text('Claro'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(theme.themeMode, ThemeMode.light);
+      expect(
+        Theme.of(tester.element(find.byType(NavigationBar))).brightness,
+        Brightness.light,
+      );
     });
   });
 }

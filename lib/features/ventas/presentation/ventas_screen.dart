@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import '../../../app/theme/moonve_colors.dart';
 import '../../../core/services/data_refresh_notifier.dart';
 import '../../../core/utils/formatters.dart';
-import '../../../core/widgets/barcode_scanner_screen.dart';
 import '../../cajas/data/cajas_repository.dart';
 import '../../cajas/domain/caja_models.dart';
 import '../../cajas/presentation/abrir_caja_sheet.dart';
@@ -15,6 +14,7 @@ import '../domain/venta_models.dart';
 import 'cobro_venta_sheet.dart';
 import 'historial_ventas_screen.dart';
 import 'venta_detalle_screen.dart';
+import 'ventas_scanner_screen.dart';
 
 /// Pantalla principal de la pestaña 3 (`Ventas` — Punto de Venta).
 ///
@@ -223,24 +223,21 @@ class _VentasScreenState extends State<VentasScreen> {
   }
 
   Future<void> _scanAndAdd() async {
-    final code = await openBarcodeScanner(
-      context,
-      title: 'Escanear producto para vender',
+    final updatedCart = await Navigator.of(context).push<List<CartItemModel>>(
+      MaterialPageRoute<List<CartItemModel>>(
+        builder: (_) => VentasScannerScreen(
+          initialCart: List<CartItemModel>.from(_cart),
+          productosRepo: _productosRepo,
+        ),
+      ),
     );
-    if (code == null || !mounted) return;
+    if (updatedCart == null || !mounted) return;
 
-    final product = await _productosRepo.findByBarcode(code);
-    if (!mounted) return;
-
-    if (product == null) {
-      _showMessage('No se encontró ningún producto con el código "$code".');
-      return;
-    }
-
-    _addProductToCart(product);
-    _showMessage(
-      'Agregado: ${product.nombre} (${MoonveFormatters.money(product.precioVenta)})',
-    );
+    setState(() {
+      _cart
+        ..clear()
+        ..addAll(updatedCart);
+    });
   }
 
   Future<void> _abrirCajaRapido() async {
